@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xueying Kou - 个人作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Serif+SC:wght@300;400;600&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed',
+                        primaryHover: '#9333ea',
+                        darkBg: '#1e293b',
+                        darkCard: '#334155',
+                        lightBg: '#f8fafc',
+                        lightCard: '#ffffff',
+                        accent: '#c4b5fd',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkBg text-white theme-dark transition-colors duration-500" id="body">
+
+    <nav class="fixed top-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-white/10 transition-colors duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="logo-brand" id="logo" aria-label="Don't worry, be cookie ;)">
+                <span class="logo-typewriter" id="logoTypewriter">
+                    <span class="logo-typewriter-text" aria-hidden="true"></span><span class="logo-typewriter-cursor" aria-hidden="true">_</span>
+                </span>
+            </a>
+            <div class="relative" id="navMenuWrap">
+                <button type="button" class="menu-hamburger text-2xl p-2 rounded-lg hover:bg-white/10 transition" id="menuBtn" data-i18n-aria="aria.menu" aria-label="打开菜单" aria-expanded="false" aria-controls="navDropdown">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <a href="#home" class="nav-dropdown-link" data-i18n="nav.home">主页</a>
+                    <a href="#education" class="nav-dropdown-link" data-i18n="nav.education">学习经历</a>
+                    <a href="#skills" class="nav-dropdown-link" data-i18n="nav.skills">技能</a>
+                    <a href="#work" class="nav-dropdown-link" data-i18n="nav.work">工作经历</a>
+                    <a href="#internship" class="nav-dropdown-link" data-i18n="nav.internship">实习经历</a>
+                    <a href="#projects" class="nav-dropdown-link" data-i18n="nav.projects">个人项目</a>
+                    <a href="#hobbies" class="nav-dropdown-link" data-i18n="nav.hobbies">爱好</a>
+                    <a href="#contact" class="nav-dropdown-link" data-i18n="nav.contact">联系我</a>
+                    <div class="nav-dropdown-divider"></div>
+                    <div class="nav-dropdown-actions">
+                        <span class="nav-dropdown-label" data-i18n="nav.theme">主题</span>
+                        <button type="button" class="relative w-14 h-7 rounded-full bg-gray-600 transition-colors duration-300 shrink-0" id="themeToggle" data-i18n-aria="aria.theme" aria-label="切换主题">
+                            <div class="absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white transition-transform duration-300 flex items-center justify-center text-xs" id="toggleThumb">🌙</div>
+                        </button>
+                    </div>
+                    <div class="nav-dropdown-actions mt-3">
+                        <span class="nav-dropdown-label" data-i18n="nav.language">语言</span>
+                        <div class="lang-switch" id="langToggle">
+                            <button type="button" class="lang-opt active" data-lang-opt="zh">CN</button>
+                            <button type="button" class="lang-opt" data-lang-opt="en">EN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-section hero-dark min-h-screen relative overflow-hidden">
+        <canvas id="cometCanvas" class="comet-canvas" aria-hidden="true"></canvas>
+        <div class="hero-content relative z-10 min-h-screen flex items-center justify-center pt-20 px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 hero-heading">
+                    <span class="hero-greeting block text-lg md:text-2xl font-normal mb-4 md:mb-5 opacity-90">
+                        <span data-i18n="hero.greeting">Hi all, I'm</span> 👋
+                    </span>
+                    <span class="hero-name-glitch-wrap">
+                        <span class="hero-name-accent hero-name-cyber" id="heroName" data-text="Xueying Kou">Xueying Kou</span>
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl hero-desc mb-8 leading-relaxed" data-i18n="hero.desc">
+                    联合利华市场部管理培训生，伦敦国王学院数字资产和媒体管理硕士。专注于商业分析、市场战略与整合营销。😉
+                </p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <a href="https://github.com/Cookie-Kelly" target="_blank" rel="noopener" class="contact-asset-icon contact-github" title="GitHub">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/xueying-kelly-kou-300505193?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" class="contact-asset-icon contact-linkedin" title="LinkedIn">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                    <a href="mailto:kxy918@outlook.com" class="contact-asset-icon contact-mail" title="Email">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                    <a href="https://xhslink.com/m/3BIZHQIJu4Z" target="_blank" rel="noopener" class="contact-asset-icon contact-xhs" data-i18n-title="link.xhs" title="小红书">
+                        <i class="fas fa-book-open text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/kkelly_cookie?igsh=bzl3bDR1OGthY3Jo&utm_source=qr" target="_blank" rel="noopener" class="contact-asset-icon contact-instagram" title="Instagram">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="py-20 px-6" id="skills">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="section.skills">What I do</h2>
+                <p class="text-gray-400 text-lg" data-i18n="skills.tagline">商业分析、数据可视化、项目管理、整合营销、品牌策略</p>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 md:gap-8" id="skillGrid">
+                <div class="skill-icon group">
+                    <i class="fas fa-language text-4xl"></i>
+                    <span class="skill-label" data-i18n="skill.zh.label">中文</span>
+                    <span class="skill-hover-tip" data-i18n="skill.zh.tip">母语</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon">EN</span>
+                    <span class="skill-label" data-i18n="skill.en.label">英语</span>
+                    <span class="skill-hover-tip" data-i18n="skill.en.tip">TOFEL 104 GRE 321</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon">FR</span>
+                    <span class="skill-label" data-i18n="skill.fr.label">法语</span>
+                    <span class="skill-hover-tip" data-i18n="skill.fr.tip">TEF A2</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon" data-i18n="skill.ja.icon">日</span>
+                    <span class="skill-label" data-i18n="skill.ja.label">日语</span>
+                    <span class="skill-hover-tip" data-i18n="skill.ja.tip">JLPT N2</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon" data-i18n="skill.ko.icon">한</span>
+                    <span class="skill-label" data-i18n="skill.ko.label">韩语</span>
+                    <span class="skill-hover-tip" data-i18n="skill.ko.tip">日常对话</span>
+                </div>
+                <div class="skill-icon group">
+                    <i class="fab fa-microsoft text-4xl"></i>
+                    <span class="skill-label">Office</span>
+                    <span class="skill-hover-tip">Microsoft Office Suite</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon">Pr</span>
+                    <span class="skill-label">PR</span>
+                    <span class="skill-hover-tip">Premiere Pro</span>
+                </div>
+                <div class="skill-icon group">
+                    <span class="skill-text-icon">Ps</span>
+                    <span class="skill-label">PS</span>
+                    <span class="skill-hover-tip">Photoshop</span>
+                </div>
+                <div class="skill-icon group">
+                    <i class="fab fa-figma text-4xl"></i>
+                    <span class="skill-label">Figma</span>
+                    <span class="skill-hover-tip">UI / Prototype</span>
+                </div>
+                <div class="skill-icon group">
+                    <i class="fas fa-chart-pie text-4xl"></i>
+                    <span class="skill-label">Power BI</span>
+                    <span class="skill-hover-tip">Data Visualization</span>
+                </div>
+                <div class="skill-icon group">
+                    <i class="fas fa-database text-4xl"></i>
+                    <span class="skill-label">MySQL</span>
+                    <span class="skill-hover-tip">Database</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section class="py-20 px-6 bg-darkCard/20" id="education">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12" data-i18n="section.education">学习经历</h2>
+            <div class="space-y-12" id="educationList">
+                <div class="edu-item edu-slide-left text-center border-b border-white/10 pb-10">
+                    <img src="Assets/KINGS.png" alt="KCL" class="edu-logo-float w-20 h-20 mx-auto mb-5 object-contain">
+                    <h3 class="edu-school text-xl font-bold mb-2" data-i18n="edu.kcl.school">伦敦国王学院</h3>
+                    <p class="edu-degree text-primary font-medium mb-1" data-i18n="edu.kcl.degree">硕士｜数字资产和媒体管理</p>
+                    <p class="text-gray-400 text-sm mb-3" data-i18n="edu.kcl.date">2022年9月 - 2023年12月</p>
+                    <p class="text-gray-300 mb-2" data-i18n="edu.kcl.focus">专注于媒体和数据交叉学科</p>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="edu.kcl.courses">·数据收集和分析（R），网络技术（HTML, CSS），数字资产和媒体管理，数字企业商业，地图应用程序和网络(GIS)</p>
+                </div>
+                <div class="edu-item edu-slide-right text-center border-b border-white/10 pb-10">
+                    <img src="Assets/NJUST.png" alt="NJUST" class="edu-logo-float w-20 h-20 mx-auto mb-5 object-contain">
+                    <h3 class="edu-school text-xl font-bold mb-2" data-i18n="edu.njust.school">南京理工大学</h3>
+                    <p class="edu-degree text-primary font-medium mb-1" data-i18n="edu.njust.degree">学士｜广播电视学/会计学</p>
+                    <p class="text-gray-400 text-sm mb-3" data-i18n="edu.njust.date">2018年9月 - 2022年6月</p>
+                    <p class="edu-honors text-sm leading-relaxed mb-2">
+                        <span class="edu-honor-role" data-i18n="edu.njust.honors.roles">社联宣传部部长｜优秀学生干部</span>
+                        <span class="edu-honor-sep">｜</span>
+                        <span class="edu-honor-award" data-i18n="edu.njust.honors.awards">APMCM亚太杯数学建模竞赛三等奖｜梨视频港澳台大学生新锐榜最佳创意和最佳制作奖</span>
+                    </p>
+                    <p class="text-gray-300 mb-2" data-i18n="edu.njust.focus">专注于媒体和商业数理交叉学科</p>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="edu.njust.courses">·概率论与数理统计，线性代数，高等数学，统计学原理，宏微观经济学，会计学原理，消费行为学，市场营销，传播学概论</p>
+                </div>
+                <div class="edu-item edu-slide-left text-center">
+                    <img src="Assets/CEFLS.jpg" alt="CEFLS" class="edu-logo-float w-20 h-20 mx-auto mb-5 object-contain rounded-full">
+                    <h3 class="edu-school text-xl font-bold mb-2" data-i18n="edu.cefls.school">成都市实验外国语学校</h3>
+                    <p class="edu-degree text-primary font-medium mb-2" data-i18n="edu.cefls.degree">双语实验班</p>
+                    <p class="text-gray-400 text-sm" data-i18n="edu.cefls.date">2012年9月 - 2018年6月</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work -->
+    <section class="py-20 px-6" id="work">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12" data-i18n="section.work">工作经历</h2>
+            <div class="work-glass-card">
+                <div class="work-glass-header">
+                    <h3 class="work-brand-name" data-i18n="work.company">联合利华</h3>
+                </div>
+                <div class="work-glass-body">
+                    <img src="Assets/Unilever.jpg" alt="Unilever" class="work-brand-logo">
+                    <div class="work-body-inner">
+                        <p class="work-role" data-i18n="work.role">市场部管理培训生</p>
+                        <p class="work-meta" data-i18n="work.meta">上海｜2024年6月 - 至今</p>
+                        <div class="work-pillars">
+                            <div class="work-pillar">
+                                <h4 data-i18n="work.p1.title">商业分析</h4>
+                                <div class="pillar-detail">
+                                    <p data-i18n="work.p1.d1">市场进入分析</p>
+                                    <p data-i18n="work.p1.d2">竞品分析</p>
+                                    <p data-i18n="work.p1.d3">用户情感分析</p>
+                                    <p data-i18n="work.p1.d4">定价有效性分析</p>
+                                    <p data-i18n="work.p1.d5">产品生命周期分析</p>
+                                </div>
+                            </div>
+                            <div class="work-pillar">
+                                <h4 data-i18n="work.p2.title">整合营销</h4>
+                                <div class="pillar-detail">
+                                    <p data-i18n="work.p2.d1">明星营销（单日GMV 150W+）</p>
+                                    <p data-i18n="work.p2.d2">社交媒体营销（CPS UV+91%，Search Index+236%）</p>
+                                    <p data-i18n="work.p2.d3">电商营销（A/B test CTR +3%，CVR +8%）</p>
+                                </div>
+                            </div>
+                            <div class="work-pillar">
+                                <h4 data-i18n="work.p3.title">产品开发</h4>
+                                <div class="pillar-detail">
+                                    <p data-i18n="work.p3.d1">产品概念设计</p>
+                                    <p data-i18n="work.p3.d2">品牌策略</p>
+                                    <p data-i18n="work.p3.d3">商业论证</p>
+                                    <p data-i18n="work.p3.d4">项目管理（6个月本地化4条国际产品线，5个SKU）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship -->
+    <section class="py-20 px-6 bg-darkCard/20" id="internship">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12" data-i18n="section.internship">实习经历</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="intern-card intern-gtht">
+                    <div class="intern-card-header">
+                        <h3 class="intern-brand-name" data-i18n="intern.gtht.company">国泰君安</h3>
+                    </div>
+                    <div class="intern-card-body">
+                        <img src="Assets/GTHT.jpg" alt="GTHT" class="intern-brand-logo">
+                        <div class="intern-body-inner">
+                            <p class="intern-role" data-i18n="intern.gtht.role">投行事业部实习生</p>
+                            <p class="intern-meta" data-i18n="intern.gtht.meta">北京｜2023年5月 - 2023年8月</p>
+                            <ul class="intern-tags">
+                                <li data-i18n="intern.gtht.t1">行业研究</li>
+                                <li data-i18n="intern.gtht.t2">市场调研</li>
+                                <li data-i18n="intern.gtht.t3">公司研究</li>
+                            </ul>
+                        </div>
+                        <div class="intern-card-overlay">
+                            <div class="intern-overlay-inner">
+                                <p data-i18n="intern.gtht.d1">分析近5年新能源汽车产量、销量、渗透率和增长情况，调研新能源汽车产业端和消费端区域发展情况。对充电桩、换电站及其运营商进行对比分析，计算其年复合增长率并对未来市场规模做出预测并撰写分析报告</p>
+                                <p data-i18n="intern.gtht.d2">分析碳捕捉、收集和封存技术的主要应用场景和目标，调查国内外头部能源企业的情况。对国内外碳交易所、碳交易产品和碳交易模式进行研究。调查国内居民和工业端碳排放结构，对居民和城市碳排放量进行市场规模研判</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="intern-card intern-loreal">
+                    <div class="intern-card-header">
+                        <h3 class="intern-brand-name" data-i18n="intern.loreal.company">欧莱雅</h3>
+                    </div>
+                    <div class="intern-card-body">
+                        <img src="Assets/LOREAL.jpg" alt="L'Oreal" class="intern-brand-logo">
+                        <div class="intern-body-inner">
+                            <p class="intern-role" data-i18n="intern.loreal.role">电子商务市场实习生</p>
+                            <p class="intern-meta" data-i18n="intern.loreal.meta">上海｜2021年6月 - 2021年9月</p>
+                            <ul class="intern-tags">
+                                <li data-i18n="intern.loreal.t1">数据分析</li>
+                                <li data-i18n="intern.loreal.t2">销量预测</li>
+                                <li data-i18n="intern.loreal.t3">竞品分析</li>
+                                <li data-i18n="intern.loreal.t4">活动设计</li>
+                            </ul>
+                        </div>
+                        <div class="intern-card-overlay">
+                            <div class="intern-overlay-inner">
+                                <p data-i18n="intern.loreal.d1">优化产品和价格策略，进行销量和折扣之间的相关性分析，在数据分析基础上建立线性回归模型，得出线性方程之间的拟合度，下调价格后使得销售额提升5%</p>
+                                <p data-i18n="intern.loreal.d2">整合品牌和产品的数据排名，定期追踪化妆品行业趋势和畅销产品走势，对比本品和竞品在不同时间维度的指标，拉取数据比较下单额和实际出库额之间差值比率，找出出库率较低产品</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="intern-card intern-bytedance">
+                    <div class="intern-card-header">
+                        <h3 class="intern-brand-name" data-i18n="intern.bytedance.company">字节跳动</h3>
+                    </div>
+                    <div class="intern-card-body">
+                        <img src="Assets/Bytedance.jpg" alt="ByteDance" class="intern-brand-logo">
+                        <div class="intern-body-inner">
+                            <p class="intern-role" data-i18n="intern.bytedance.role">国际化商业产品运营实习生</p>
+                            <p class="intern-meta" data-i18n="intern.bytedance.meta">北京｜2021年6月 - 2021年9月</p>
+                            <ul class="intern-tags">
+                                <li data-i18n="intern.bytedance.t1">需求调研</li>
+                                <li data-i18n="intern.bytedance.t2">竞品分析</li>
+                                <li data-i18n="intern.bytedance.t3">产品运营</li>
+                                <li data-i18n="intern.bytedance.t4">A/B test</li>
+                            </ul>
+                        </div>
+                        <div class="intern-card-overlay">
+                            <div class="intern-overlay-inner">
+                                <p data-i18n="intern.bytedance.d1">负责 TikTok 国际化广告平台产品运营，推动新产品功能的上线发布和产品使用率的提升</p>
+                                <p data-i18n="intern.bytedance.d2">对 TikTok 产品私信功能需求进行竞品分析和需求调研，收集各大区的产品反馈，深入了解业务难点形成业务需求，与各国负责人交流，使用 Python 中 Matplotlib 形成分析图表，产出报告确定产品开发优先级，从而影响产品开发的进度</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="py-20 px-6" id="projects">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12" data-i18n="section.projects">个人项目</h2>
+            <div class="projects-grid">
+                <div class="project-card project-portrait project-shape--paper">
+                    <div class="project-visual">
+                        <div class="project-img-wrap">
+                            <img src="Assets/Sciencecomm.jpg" data-i18n-alt="alt.paper" alt="论文">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p1.detail">ISSN 1674-6708《科技传播》《网络环境下的人物构建对文化传播的影响》，第一作者，发表期数290期</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p1.title">国家级期刊论文</h3>
+                </div>
+                <div class="project-card project-portrait project-shape--nlp">
+                    <div class="project-visual">
+                        <div class="project-img-wrap nlp-gallery">
+                            <img src="Assets/NLP1.jpg" alt="NLP" class="nlp-img active">
+                            <img src="Assets/NLP2.jpg" alt="NLP" class="nlp-img">
+                            <img src="Assets/NLP3.jpg" alt="NLP" class="nlp-img">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p2.detail">硕士毕业论文使用Python对14万+数据进行清洗和预处理，使用NLP中的情感分析和主题建模技术分析电影类型与语言在专家影评中的作用并生成词云</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p2.title">专家影评的NLP情感分析</h3>
+                </div>
+                <div class="project-card project-portrait project-shape--gallery">
+                    <div class="project-visual">
+                        <div class="project-img-wrap">
+                            <img src="Assets/Gallery.jpg" alt="Gallery">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p3.detail">使用HTML5, CSS3, Bootstrap和Javascript构建人物画画廊网站，反映不同画作所代表的不同文化价值观和时代取向</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p3.title">画廊网站设计</h3>
+                </div>
+                <div class="project-card project-portrait project-shape--coffee">
+                    <div class="project-visual">
+                        <div class="project-img-wrap">
+                            <img src="Assets/COFFEE.jpg" alt="Coffee">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p4.detail">利用R语言探究咖啡消费习惯和咖啡店营销策略之间的关系，使用卡方检验与费舍尔精确测试分析消费频率与营销策略的关联</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p4.title">Coffee Consumption Marketing Strategy</h3>
+                </div>
+                <div class="project-card project-portrait project-shape--uni">
+                    <div class="project-visual">
+                        <div class="project-img-wrap uni-gallery">
+                            <img src="Assets/UNI.jpg" alt="UniFriends" class="uni-img active">
+                            <img src="Assets/UNI2.jpg" alt="UniFriends" class="uni-img">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p5.detail">基于事件的在线社交平台，供大学生找到相同兴趣的朋友。使用Figma完成草图，构建完整的数字产品制作及商业化流程</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p5.title">UniFriends应用程序概念设计</h3>
+                </div>
+                <div class="project-card project-portrait project-shape--map">
+                    <div class="project-visual">
+                        <div class="project-img-wrap">
+                            <img src="Assets/MAP.jpg" alt="QGIS">
+                        </div>
+                        <div class="project-detail">
+                            <p data-i18n="proj.p6.detail">从维基百科提取数据，在QGIS中将坐标转换为地理点，研究伦敦博物馆与地铁区域之间的关联，揭示文化遗产分布与公共交通之间的关系</p>
+                        </div>
+                    </div>
+                    <h3 class="project-title" data-i18n="proj.p6.title">QGIS Visualization</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section class="py-20 px-6 bg-darkCard/20" id="hobbies">
+        <div class="max-w-5xl mx-auto">
+            <div class="hobbies-block">
+                <h2 class="hobbies-heading" data-i18n="section.hobbies">爱好</h2>
+                <p class="hobbies-subtitle" data-i18n="hobbies.travelTitle">我热衷于体验不同国家的文化 ✈️</p>
+                <div class="travel-map-wrap">
+                    <svg class="travel-wave" viewBox="0 0 900 120" preserveAspectRatio="none">
+                        <path id="wavePath" d="M0,60 C150,20 300,100 450,60 C600,20 750,100 900,60" fill="none" stroke="rgba(124,58,237,0.4)" stroke-width="2"/>
+                    </svg>
+                    <div class="travel-nodes" id="travelNodes"></div>
+                    <div class="footprint" id="footprint">👣</div>
+                </div>
+            </div>
+
+            <div class="hobbies-block">
+                <p class="hobbies-subtitle" data-i18n="hobbies.findMe">如果你找不到我，我可能在</p>
+                <div class="find-me-hub" id="findMeHub">
+                    <div class="find-me-center">
+                        <svg class="stick-figure stick-work" viewBox="0 0 48 64" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="36"/>
+                                <line class="sf-arm-l" x1="24" y1="22" x2="14" y2="28"/><line class="sf-arm-r" x1="24" y1="22" x2="34" y2="26"/>
+                                <line class="sf-leg-l" x1="24" y1="36" x2="18" y2="54"/><line class="sf-leg-r" x1="24" y1="36" x2="30" y2="54"/>
+                                <rect x="30" y="24" width="8" height="6" rx="1" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+                        <small data-i18n="hobbies.find.work">工作中</small>
+                    </div>
+                    <div class="find-me-petal" data-index="0">
+                        <svg class="stick-figure stick-tennis" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="36"/><line class="sf-arm-l" x1="24" y1="22" x2="10" y2="18"/><line class="sf-arm-r" x1="24" y1="22" x2="38" y2="14"/><line class="sf-leg-l" x1="24" y1="36" x2="16" y2="54"/><line class="sf-leg-r" x1="24" y1="36" x2="32" y2="52"/><circle cx="40" cy="12" r="4" stroke-width="1.5"/></g></svg>
+                        <small data-i18n="hobbies.find.tennis">网球</small>
+                    </div>
+                    <div class="find-me-petal" data-index="1">
+                        <svg class="stick-figure stick-yoga" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="34"/><line class="sf-arm-l" x1="24" y1="20" x2="10" y2="10"/><line class="sf-arm-r" x1="24" y1="20" x2="38" y2="10"/><line class="sf-leg-l" x1="24" y1="34" x2="14" y2="50"/><line class="sf-leg-r" x1="24" y1="34" x2="34" y2="50"/></g></svg>
+                        <small data-i18n="hobbies.find.pilates">普拉提</small>
+                    </div>
+                    <div class="find-me-petal" data-index="2">
+                        <svg class="stick-figure stick-read" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="36"/><line x1="24" y1="24" x2="14" y2="30"/><line x1="24" y1="24" x2="34" y2="30"/><rect x="12" y="28" width="24" height="14" rx="2" stroke-width="1.5"/><line class="sf-leg-l" x1="24" y1="36" x2="18" y2="54"/><line class="sf-leg-r" x1="24" y1="36" x2="30" y2="54"/></g></svg>
+                        <small data-i18n="hobbies.find.read">看书</small>
+                    </div>
+                    <div class="find-me-petal" data-index="3">
+                        <svg class="stick-figure stick-film" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="36"/><line x1="24" y1="22" x2="16" y2="30"/><line x1="24" y1="22" x2="32" y2="28"/><line class="sf-leg-l" x1="24" y1="36" x2="18" y2="54"/><line class="sf-leg-r" x1="24" y1="36" x2="30" y2="54"/><rect x="30" y="24" width="10" height="12" rx="1" stroke-width="1.5"/></g></svg>
+                        <small data-i18n="hobbies.find.film">看电影</small>
+                    </div>
+                    <div class="find-me-petal" data-index="4">
+                        <svg class="stick-figure stick-stock" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="10" r="6"/><line x1="24" y1="16" x2="24" y2="36"/><line x1="24" y1="22" x2="16" y2="28"/><line x1="24" y1="22" x2="34" y2="18"/><line class="sf-leg-l" x1="24" y1="36" x2="18" y2="54"/><line class="sf-leg-r" x1="24" y1="36" x2="30" y2="54"/><polyline points="32,32 36,26 40,30 44,20" stroke-width="1.5"/></g></svg>
+                        <small data-i18n="hobbies.find.stock">研究股票</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hobbies-block">
+                <p class="hobbies-subtitle" data-i18n="hobbies.threeWords">如果用三个词形容我可能是</p>
+                <div class="bulb-row">
+                    <div class="bulb-item">
+                        <div class="bulb">💡</div>
+                        <p class="bulb-text" data-i18n="hobbies.bulb.c1">好奇心</p>
+                    </div>
+                    <div class="bulb-item">
+                        <div class="bulb">💡</div>
+                        <p class="bulb-text" data-i18n="hobbies.bulb.c2">学习力</p>
+                    </div>
+                    <div class="bulb-item">
+                        <div class="bulb">💡</div>
+                        <p class="bulb-text" data-i18n="hobbies.bulb.c3">自驱力</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="py-20 px-6" id="contact">
+        <div class="max-w-2xl mx-auto text-center">
+            <p class="text-lg md:text-xl text-gray-300 mb-6 leading-relaxed">
+                <span data-i18n="contact.invite">如果你和我一样对世界充满好奇和热情，欢迎联系我</span>
+            </p>
+            <div class="space-y-3 mb-8 text-lg">
+                <p class="text-primary">kxy918@outlook.com</p>
+                <p class="text-primary" data-i18n="contact.phone">+(86) 19821822789</p>
+            </div>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="https://github.com/Cookie-Kelly" target="_blank" rel="noopener" class="contact-asset-icon contact-github" title="GitHub">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/xueying-kelly-kou-300505193?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" class="contact-asset-icon contact-linkedin" title="LinkedIn">
+                    <i class="fab fa-linkedin-in text-2xl"></i>
+                </a>
+                <a href="mailto:kxy918@outlook.com" class="contact-asset-icon contact-mail" title="Email">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
+                <a href="https://xhslink.com/m/3BIZHQIJu4Z" target="_blank" rel="noopener" class="contact-asset-icon contact-xhs" data-i18n-title="link.xhs" title="小红书">
+                    <i class="fas fa-book-open text-xl"></i>
+                </a>
+                <a href="https://www.instagram.com/kkelly_cookie?igsh=bzl3bDR1OGthY3Jo&utm_source=qr" target="_blank" rel="noopener" class="contact-asset-icon contact-instagram" title="Instagram">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110 z-30 opacity-0 pointer-events-none">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/typewriter.js"></script>
+    <script src="js/comet-trail.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
